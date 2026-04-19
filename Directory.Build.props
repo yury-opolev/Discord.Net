@@ -1,0 +1,24 @@
+<Project>
+  <!--
+    Local override for the forked Discord.Net sources referenced from this
+    repo via git submodule. Cortex's root Directory.Build.props enforces
+    TreatWarningsAsErrors + latest-recommended analyzers, which is correct
+    for our own code but produces thousands of "errors" when applied to
+    third-party code we don't control.
+
+    This file lives in *our* repo at lib/Discord.Net/Directory.Build.props,
+    NOT in the submodule itself, so it never leaks upstream but still
+    cascades over every project inside the submodule tree.
+
+    Revert / delete this file once the fix in
+    discord-net/Discord.Net#3263 is merged and we can go back to the NuGet
+    packages.
+  -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <RunAnalyzers>false</RunAnalyzers>
+    <AnalysisLevel>none</AnalysisLevel>
+    <NoWarn>$(NoWarn);CA1305;CA1707;CA1859;CA2263;IDE0028;IDE0065;IDE0052;CS1591</NoWarn>
+  </PropertyGroup>
+</Project>
