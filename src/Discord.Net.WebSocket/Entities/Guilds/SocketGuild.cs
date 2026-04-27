@@ -1218,6 +1218,18 @@ namespace Discord.WebSocket
                 return member;
             return null;
         }
+
+        /// <summary>
+        ///     Gets the voice state of the specified user via REST. Bypasses the gateway cache.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <param name="options">The options to be used when sending the request.</param>
+        /// <returns>
+        ///     The user's voice state, or <c>null</c> if the user is not currently in any voice channel of this guild.
+        /// </returns>
+        public Task<RestVoiceState> GetUserVoiceStateAsync(ulong userId, RequestOptions options = null)
+            => GuildHelper.GetUserVoiceStateAsync(this, Discord, userId, options);
+
         /// <inheritdoc />
         public Task<int> PruneUsersAsync(int days = 30, bool simulate = false, RequestOptions options = null, IEnumerable<ulong> includeRoleIds = null)
             => GuildHelper.PruneUsersAsync(this, Discord, days, simulate, options, includeRoleIds);

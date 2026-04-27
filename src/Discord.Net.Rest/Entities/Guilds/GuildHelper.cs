@@ -790,6 +790,12 @@ namespace Discord.Rest
             return models.Select(x => RestGuildUser.Create(client, guild, x)).ToImmutableArray();
         }
 
+        public static async Task<RestVoiceState> GetUserVoiceStateAsync(IGuild guild, BaseDiscordClient client, ulong userId, RequestOptions options)
+        {
+            var model = await client.ApiClient.GetUserVoiceStateAsync(guild.Id, userId, options).ConfigureAwait(false);
+            return model is null ? null : RestVoiceState.Create(client, guild, model);
+        }
+
         public static async Task<MemberSearchResult> SearchUsersAsyncV2(IGuild guild, BaseDiscordClient client, int limit, MemberSearchPropertiesV2 args,
             RequestOptions options)
         {
